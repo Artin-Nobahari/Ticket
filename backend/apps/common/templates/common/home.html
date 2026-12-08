@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block description %}{{ project_description }}{% endblock description %}
+{% block robots %}index. follow{% endblock robots %}
+{% block title %}{% trans "home" %}{% endblock title %}
+
+{% block main %}
+    <section>
+        <h1 class="text-sky-500 text-9xl font-black capitalize">{% blocktrans %}hello world{% endblocktrans %}</h1>
+        <svg class="size-5">
+            <use href="{% static "solid.svg" %}#house"></use>
+        </svg>
+    </section>
+{% endblock main %}

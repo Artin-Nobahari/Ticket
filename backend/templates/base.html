@@ -1,0 +1,61 @@
+{% load static %}
+{% load i18n %}
+{% load django_vite %}
+{% load django_browser_reload %}
+
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+
+<!DOCTYPE html>
+<html     
+    lang="{{ LANGUAGE_CODE }}"
+    dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}"
+    data-theme="dark"
+    data-accent="red"
+>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% comment %} description {% endcomment %}
+    <meta name="description" content="{% block description %}{% endblock description %}">
+
+    {% comment %} robots {% endcomment %}
+    <meta name="robots" content="{% block robots %}{% endblock robots %}">
+
+    {% comment %} author {% endcomment %}
+    <meta name="author" content="{{ project_author }}">
+
+    {% comment %} title {% endcomment %}
+    <title>{% block title %}{% endblock title %}</title>
+
+    {% comment %} Hot Module Replacement {% endcomment %}
+    {% vite_hmr_client %}
+
+    {% comment %} js {% endcomment %}
+    {% vite_asset 'src/app.js' %}
+
+    {% comment %} block other css {% endcomment %}
+    {% block css %}{% endblock css %}
+</head>
+<body>
+
+    {% comment %} include header {% endcomment %}
+    {% include "includes/header.html" %}
+
+    {% comment %} block main {% endcomment %}
+    <main id="main">
+        {% block main %}{% endblock main %}
+    </main>
+
+    {% comment %} include footer {% endcomment %}
+    {% include "includes/footer.html" %}
+
+    {% comment %} block other js {% endcomment %}
+    {% block js %}{% endblock js %}
+
+    {% comment %} django browser reload {% endcomment %}
+    {% comment %} {% django_browser_reload_script %} {% endcomment %}
+</body>
+</html>

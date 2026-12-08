@@ -1,0 +1,17 @@
+{% load static %}
+{% load i18n %}
+
+{% comment %} header {% endcomment %}
+<header id="header">
+    <form action="{% url 'set_language' %}" method="post">
+        {% csrf_token %}
+
+        <input type="hidden" name="next" value="{{ request.path }}">
+
+        <select name="language" onchange="this.form.submit()">
+            <option value="fa">فارسی</option>
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+        </select>
+    </form>
+</header>

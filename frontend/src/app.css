@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@import "./assets/css/font.css";
+@import "./assets/css/theme.css";
+@import "./assets/css/base.css";
+
+@source "../../backend/templates/";
+@source "../../backend/apps/**/";
+
