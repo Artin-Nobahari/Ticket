@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block description %}{% trans "about us" %}{% endblock description %}
+{% block keywords %}{% trans "about us" %}{% endblock keywords %}
+{% block robots %}index. follow{% endblock robots %}
+{% block title %}{% trans "about us" %}{% endblock title %}
+
+{% block content %}
+
+    {% comment %} include header {% endcomment %}
+    {% include "includes/header.html" %}
+
+    {% comment %} block main {% endcomment %}
+    <main id="main">
+
+    </main>
+
+    {% comment %} include footer {% endcomment %}
+    {% include "includes/footer.html" %}
+
+{% endblock content %}

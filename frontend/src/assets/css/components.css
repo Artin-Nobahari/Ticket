@@ -1,0 +1,30 @@
+@layer components {
+
+  .error-box {
+    @apply p-2 rounded-4xl border border-red-400 bg-red-500 text-red-50 shadow-red-950;
+  }
+
+  .bg-brand {
+    @apply bg-linear-to-tr from-primary-500 to-secondary-500;
+  }
+
+  .text-brand {
+    @apply bg-linear-to-tr from-primary-500 to-secondary-500 bg-clip-text text-transparent capitalize;
+  }
+
+  .btn-brand {
+    @apply flex items-center justify-center gap-2 rounded-full px-4 py-3 bg-linear-to-tr from-primary-500 to-secondary-500 capitalize cursor-pointer transition hover:scale-105 active:scale-95;
+  }
+
+  .icon-small {
+    @apply size-3;
+  }
+
+  .icon {
+    @apply size-5;
+  }
+
+  .icon-big {
+    @apply size-10;
+  }
+}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block description %}{% trans "sign up page" %}{% endblock description %}
+{% block keywords %}{% trans "sign up" %}{% endblock keywords %}
+{% block robots %}index. follow{% endblock robots %}
+{% block title %}{% trans "sign up" %}{% endblock title %}
+
+{% block content %}
+    <main id="main">
+        <section id="sign-up">
+            <div class="flex items-center justify-center">
+
+                <div class="flex flex-col gap-8 w-full max-w-md m-8 p-8 rounded-4xl border border-theme-800 bg-linear-to-b from-theme-900 to-theme-950">
+
+                    <div class="flex flex-col items-center gap-2">
+
+                        <div class="bg-brand p-2 rounded-2xl flex justify-center items-center">
+                            <svg class="icon-big">
+                                <use href="{% static "solid.svg" %}#arrow-down-to-bracket"></use>
+                            </svg>
+                        </div>
+
+                        <h1>{% trans "create your account" %}</h1>
+
+                        <p>
+                            {% trans "Join us and discover amazing products." %}
+                        </p>
+
+                    </div>
+
+                    <form action="{% url "accounts:sign_up" %}" method="POST" class="flex flex-col gap-4">
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="error-box">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        {% for field in form %}
+                            <div class="flex flex-col gap-2">
+                                <label for="{{ field.id_for_label }}"
+                                    class="text-sm font-semibold after:content-['*'] after:text-secondary-500 after:text-xl">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.help_text %}
+                                    <p class="text-theme-400">
+                                        {{ field.help_text|safe }}
+                                    </p>
+                                {% endif %}
+
+                                {% for error in field.errors %}
+                                    <p class="text-sm text-red-600 mt-2">
+                                        {{ error }}
+                                    </p>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+
+                        <button type="submit" class="btn-brand font-semibold mt-4">
+                            {% trans "sign up" %}
+                        </button>
+
+                    </form>
+
+                    <p class="text-center">
+                        {% trans "don't have an account?" %}
+                        <a href="{% url 'accounts:sign_in' %}" class="text-brand font-semibold">
+                            {% trans "sign in" %}
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+{% endblock content %}

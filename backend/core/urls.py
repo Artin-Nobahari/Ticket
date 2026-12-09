@@ -14,21 +14,55 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import path, include
 from django.conf.urls.i18n import i18n_patterns
 from django.conf import settings
 from django.conf.urls.static import static
 
-urlpatterns = i18n_patterns(
-    path('admin/', admin.site.urls),
-    path('i18n/', include('django.conf.urls.i18n')),
 
-    # urls apps
-    path('', include('apps.common.urls')),
-    path('accounts/', include('apps.accounts.urls')),
+urlpatterns = i18n_patterns(
+    # admin urls
+    path(
+        "admin/",
+        admin.site.urls,
+    ),
+    # i18n urls
+    path(
+        "i18n/",
+        include("django.conf.urls.i18n"),
+    ),
+
+    # common urls
+    path(
+        "",
+        include(
+            "apps.common.urls",
+        ),
+    ),
+    # accounts urls
+    path(
+        "accounts/",
+        include(
+            "apps.accounts.urls",
+        ),
+    ),
 )
 
 if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-    urlpatterns.append(path("__reload__/", include("django_browser_reload.urls")))
+    # add static urls if DEBUG is True
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT,
+    )
+
+    #  aad auto reload urls if DEBUG is True
+    urlpatterns.append(
+        path(
+            "__reload__/",
+            include(
+                "django_browser_reload.urls",
+            ),
+        )
+    )
