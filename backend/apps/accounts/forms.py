@@ -8,6 +8,9 @@ from django.utils.translation import gettext_lazy as _
 from .models import CustomUser
 
 
+CSS_CLASSES = "w-full rounded-full border border-theme-700 bg-theme-800 px-4 py-3 outline-none transition focus:border-primary-500 focus:ring-4 focus:ring-primary-500 placeholder:first-letter:capitalize"
+
+
 class SignupForms(UserCreationForm):
     """
     User signup form
@@ -62,7 +65,7 @@ class SigninForms(AuthenticationForm):
         required=True,
         label=("email"),
         widget=forms.EmailInput(
-            attrs={"class": "capitalize", "placeholder": _("enter your email")}
+            attrs={"class": CSS_CLASSES, "placeholder": _("enter your email")}
         ),
     )
 
@@ -71,14 +74,14 @@ class SigninForms(AuthenticationForm):
         label=_("password"),
         widget=forms.PasswordInput(
             attrs={
-                "class": "capitalize",
+                "class": CSS_CLASSES,
                 "placeholder": _("enter your password"),
             }
         ),
     )
 
 
-class ProfileUpdateForm(forms.ModelForm):
+class ProfileForm(forms.ModelForm):
     class Meta:
         model = CustomUser
 
@@ -93,35 +96,35 @@ class ProfileUpdateForm(forms.ModelForm):
         widgets = {
             "first_name": forms.TextInput(
                 attrs={
-                    "class": "capitalize",
+                    "class": CSS_CLASSES,
                     "placeholder": _("enter new first name"),
                 }
             ),
 
             "last_name": forms.TextInput(
                 attrs={
-                    "class": "capitalize",
+                    "class": CSS_CLASSES,
                     "placeholder": _("enter new last name"),
                 }
             ),
 
             "email": forms.EmailInput(
                 attrs={
-                    "class": "capitalize",
+                    "class": CSS_CLASSES,
                     "placeholder": _("enter new email"),
                 }
             ),
 
             "phone": forms.TextInput(
                 attrs={
-                    "class": "capitalize",
+                    "class": CSS_CLASSES,
                     "placeholder": _("enter new phone"),
                 }
             ),
 
             "profile_image": forms.ClearableFileInput(
                 attrs={
-                    "class": "capitalize",
+                    "class": CSS_CLASSES,
                     "placeholder": _("enter new profile image"),
                 }
             ),

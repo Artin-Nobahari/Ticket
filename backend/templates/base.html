@@ -15,11 +15,15 @@
 >
 
 <head>
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     {% comment %} description {% endcomment %}
     <meta name="description" content="{% block description %}{% endblock description %}">
+    
+    {% comment %} keywords {% endcomment %}
+    <meta name="keywords" content="{% block keywords %}{% endblock keywords %}">
 
     {% comment %} robots {% endcomment %}
     <meta name="robots" content="{% block robots %}{% endblock robots %}">
@@ -28,7 +32,7 @@
     <meta name="author" content="{{ project_author }}">
 
     {% comment %} title {% endcomment %}
-    <title>{% block title %}{% endblock title %}</title>
+    <title class="capitalize">{% block title %}{% endblock title %}</title>
 
     {% comment %} Hot Module Replacement {% endcomment %}
     {% vite_hmr_client %}
@@ -37,25 +41,18 @@
     {% vite_asset 'src/app.js' %}
 
     {% comment %} block other css {% endcomment %}
-    {% block css %}{% endblock css %}
+    {% block extra_css %}{% endblock extra_css %}
+
 </head>
-<body>
 
-    {% comment %} include header {% endcomment %}
-    {% include "includes/header.html" %}
+<body class="min-h-screen">
 
-    {% comment %} block main {% endcomment %}
-    <main id="main">
-        {% block main %}{% endblock main %}
-    </main>
-
-    {% comment %} include footer {% endcomment %}
-    {% include "includes/footer.html" %}
+    {% comment %} block content {% endcomment %}
+    {% block content %}{% endblock content %}
 
     {% comment %} block other js {% endcomment %}
-    {% block js %}{% endblock js %}
+    {% block extra_js %}{% endblock extra_js %}
 
-    {% comment %} django browser reload {% endcomment %}
-    {% comment %} {% django_browser_reload_script %} {% endcomment %}
 </body>
+
 </html>

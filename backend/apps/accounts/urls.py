@@ -1,9 +1,13 @@
 from django.urls import path
-from . import views
+from .views import *
 
 
-app_name = 'accounts'
+app_name = "accounts"
 
 urlpatterns = [
-    path('', views.profile, name='profile'),
+    path("signup/", signup, name="signup"),
+    path("signin/", signin, name="signin"),
+    path("signout/", signout, name="signout"),
+    path("profile/", profile, name="profile"),
+    path("edit-profile/", edit_profile, name="edit_profile"),
 ]

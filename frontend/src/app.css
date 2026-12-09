@@ -3,6 +3,7 @@
 @import "./assets/css/font.css";
 @import "./assets/css/theme.css";
 @import "./assets/css/base.css";
+@import "./assets/css/components.css";
 
 @source "../../backend/templates/";
 @source "../../backend/apps/**/";

@@ -1,0 +1,17 @@
+@layer components {
+  h1 {
+    @apply text-center text-4xl font-black capitalize bg-linear-120 from-primary-500 to-secondary-500 bg-clip-text text-transparent;
+  }
+
+  .icon-small {
+    @apply size-3;
+  }
+
+  .icon {
+    @apply size-5;
+  }
+
+  .icon-big {
+    @apply size-10;
+  }
+}
