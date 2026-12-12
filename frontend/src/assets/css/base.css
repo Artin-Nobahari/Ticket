@@ -1,7 +1,20 @@
 /* base */
 
 @layer base {
-    html {
-        @apply bg-radial from-primary-950 via-primary-900 via-25% to-theme-950 bg-fixed text-theme-50 font-display scroll-smooth scrollbar-gutter-auto scrollbar-track-theme-950 scrollbar-thumb-accent-500;
-    }
+  html {
+    @apply bg-radial from-primary-950 to-theme-950 bg-fixed text-theme-50 font-display scroll-smooth scrollbar-gutter-auto scrollbar-track-theme-950 scrollbar-thumb-accent-500 selection:text-accent-50 selection:bg-accent-500;
+  }
+
+  /* heading */
+  h1 {
+    @apply text-4xl font-black capitalize bg-linear-to-tr from-primary-500 to-secondary-500 bg-clip-text text-transparent;
+  }
+
+  /* paragraph */
+  p {
+    @apply text-theme-300 first-letter:capitalize;
+  }
+
+  /* background */
+
 }

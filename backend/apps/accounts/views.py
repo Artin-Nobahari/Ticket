@@ -4,65 +4,63 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 
 from .forms import (
-    SignupForms,
-    SigninForms,
+    SignUpForms,
+    SignInForms,
     ProfileForm,
 )
 
 # Create your views here.
-def signup(request):
+def sign_up(request):
     """
     View signup
     """
 
     if request.method == "POST":
-        form = SignupForms(request.POST)
+        form = SignUpForms(request.POST)
 
         if form.is_valid:
             user = form.save()
             login(request, user)
 
-            next_url = request.POST.get("next")
-            return redirect(next_url)
+            return redirect("common:home")
 
     else:
-        form = SignupForms()
+        form = SignUpForms()
 
     contexts = {
         "form": form,
     }
 
-    return render(request, "accounts/signup.html", context=contexts)
+    return render(request, "accounts/sign-up.html", context=contexts)
 
 
-def signin(request):
+def sign_in(request):
     """
     View signin
     """
     
     if request.method == "POST":
-        form = SigninForms(request, data=request.POST)
+        form = SignInForms(request, data=request.POST)
 
         if form.is_valid:
             user = form.get_user()
             login(request, user)
 
-            next_url = request.POST.get("next")
-            return redirect(next_url)
+            return redirect("common:home")
 
     else:
-        form = SigninForms(request)
+        form = SignInForms(request)
 
     contexts = {
         "form": form,
     }
 
-    return render(request, "accounts/signin.html", context=contexts)
+    return render(request, "accounts/sign-in.html", context=contexts)
 
 
 @login_required
 @require_POST
-def signout(request):
+def sign_out(request):
     """
     Run signout
     """
@@ -96,8 +94,7 @@ def edit_profile(request):
 
         if form.is_valid:
             form.save()
-            next_url = request.POST.get("next")
-            return redirect(next_url)
+            return redirect("common:home")
 
     else:
         form = ProfileForm(
